@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-# 10 October
+# 22 October
 # Editor by Bear
 
 import os
@@ -72,7 +72,15 @@ CCHAR = 6  # CONTROL CHARACTERS
 STDIN = 0
 STDOUT = 1
 
-DOCSIZE = (18, 60)
+session = {
+    "size": {
+        "window": termios.tcgetwinsize(STDIN),
+        "document": termios.tcgetwinsize(STDIN),
+    },
+    "reach": {
+        ...
+    }
+}
 
 def _encode_cmd (identity, modifier=()):
     start, end, *between = *identity, *modifier
@@ -89,16 +97,16 @@ def encode (*commands):
 
 def draw_box (size, colour, rrp=TOPLEFT, /, *, offset=(0,0), content=None):
 
-    document_size = DOCSIZE
+    window_size = session["size"]["window"]
     box_size = size
     relative_reference_points = rrp
 
-    d_r, d_c = document_size
+    w_r, w_c = window_size
     b_r, b_c = box_size
     r_v, r_h = relative_reference_points
 
-    draw_procedure_start_row = d_r * r_v // 100 - b_r * r_v // 100
-    draw_procedure_start_column = d_c * r_h // 100 - b_c * r_h // 100
+    draw_procedure_start_row = (w_r * r_v - b_r * r_v) // 100
+    draw_procedure_start_column = (w_c * r_h - b_c * r_h) // 100
 
     r_vc, r_hc = CENTRECENTRE
 
@@ -110,16 +118,20 @@ def draw_box (size, colour, rrp=TOPLEFT, /, *, offset=(0,0), content=None):
     draw_procedure_start_row += direction_to_centre_row * o_r + 1
     draw_procedure_start_column += direction_to_centre_column * o_c + 1
 
+    ds_r, ds_c = draw_procedure_start_row, draw_procedure_start_column
+
     content = content or [" " * b_c] * b_r
 
-    write(encode((POS, draw_procedure_start_row, draw_procedure_start_column)))
+    write(encode((POS, ds_r, ds_c)))
     write(encode((CB, *colour)))
 
-    move_to_next_row = encode(NL, (COL, draw_procedure_start_column))
+    move_to_next_row = encode(NL, (COL, ds_c))
 
     for row in content:
         write(row)
         write(move_to_next_row)
+
+    return ((ds_r, ds_r + b_r), (ds_c, ds_c + b_c))
 
 def conform (size, colour, rrv=TOP, h=LEFT, /, *, margin=(0,0), message):
 
@@ -137,7 +149,7 @@ def conform (size, colour, rrv=TOP, h=LEFT, /, *, margin=(0,0), message):
     ir_r, ir_c = inner_region_size
     mr_r, mr_c = message_region_rows, ir_c
 
-    message_start_row = ir_r * rrv // 100 - mr_r * rrv // 100
+    message_start_row = (ir_r * rrv - mr_r * rrv) // 100
     message_start_row += m_r
 
     content = [" " * b_c] * b_r

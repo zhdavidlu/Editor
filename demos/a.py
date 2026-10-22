@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 
-# 28 June [E. 5 September]
+# 28 June [E. 19 October]
 # Demo A - draw_box() & conform()
 
 from editor import *
 
-write(encode((POS, 1, 1), (SGR, 39, 49), EDA, EBF))
-draw_box(DOCSIZE, (RGB, 247, 245, 242))
+NOMINAL_WINSIZE = (18, 60)
+session["size"]["window"] = NOMINAL_WINSIZE
+
+write(encode((POS, 1, 1), (SGR, 0), EDA, EBF))
+draw_box(NOMINAL_WINSIZE, (RGB, 247, 245, 242))
 
 r  = (1, 2)
 m  = ("AB", "012345")
@@ -31,4 +34,4 @@ draw_box((5, 17), (IDX, 241), BOTTOMLEFT,   offset = (1, 2), content = c7)
 draw_box((5, 18), (IDX, 242), BOTTOMCENTRE, offset = (1, 0), content = c8)
 draw_box((5, 17), (IDX, 243), BOTTOMRIGHT,  offset = (1, 2), content = c9)
 
-write(encode((POS, DOCSIZE[0], 1), NL, (SGR, 39, 49)))
+write(encode((POS, NOMINAL_WINSIZE[0] + 1, 1), (SGR, 39, 49)))
