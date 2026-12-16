@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-# 15 December
+# 16 December
 # Editor by Bear
 
 import os
@@ -28,15 +28,15 @@ COL = CSI, 'G'        # COLUMN   ""
 SAV = ESC, '7'        # SAVE     ""
 RST = ESC, '8'        # RESTORE  ""
 REP = CSI, 'n', 6     # REPORT   ""
-EBF = CSI, 'J', 3     # ERASE BUFFER
-EDA = CSI, 'J', 0     # ERASE DISPLAY AFTER
-EDB = CSI, 'J', 1     # ""    ""      BEFORE
-EDC = CSI, 'J', 2     # ""    ""      COMPLETE
-ELA = CSI, 'K', 0     # ERASE LINE    AFTER
-ELB = CSI, 'K', 1     # ""    ""      BEFORE
-ELC = CSI, 'K', 2     # ""    ""      COMPLETE
-ECA = CSI, 'X'        # ERASE CHAR    AFTER
-ECS = CSI, 'P'        # ""    ""      SHIFT
+EBF = CSI, 'J', 3     # ERASE  BUFFER
+EDA = CSI, 'J', 0     # ERASE  DISPLAY AFTER
+EDB = CSI, 'J', 1     # ""     ""      BEFORE
+EDC = CSI, 'J', 2     # ""     ""      COMPLETE
+ELA = CSI, 'K', 0     # ERASE  LINE    AFTER
+ELB = CSI, 'K', 1     # ""     ""      BEFORE
+ELC = CSI, 'K', 2     # ""     ""      COMPLETE
+ECA = CSI, 'X'        # ERASE  CHAR    AFTER
+ECS = CSI, 'P'        # ""     ""      SHIFT
 CDD = OSC, STM, 10    # COLOUR DYNAMIC DISPLAY
 CDB = OSC, STM, 11    # ""     ""      BACKGROUND
 CDC = OSC, STM, 12    # ""     ""      CURSOR
