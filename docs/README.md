@@ -75,3 +75,16 @@ b'\x1b[m\x1b[2J\x1b[1;1H'
 >>> encode((CRB, 233, 104, 68), (CRD, 251, 250, 249))
 b'\x1b[48;2;233;104;68m\x1b[38;2;251;250;249m'
 ```
+
+### Boxes
+
+Imagine a point set adrift on a rectangular surface. Its position
+is described by the coordinates (v, h), each normalised to a range
+between 0 and 1000. A box rests also on the surface, and within the
+box is another point, bearing the same coordinates in relation to
+its own boundaries. The distance between these two points I define
+as the offset.
+
+<div align = "center">
+    <img src = "./media/box.png" width = "100%">
+</div>

@@ -51,7 +51,7 @@ MCH = DEC, 'l', 25    # ""     ""      HIDE
 MBA = DEC, 'h', 1049  # ""     BUFFER  ALTERNATE
 MBN = DEC, 'l', 1049  # ""     ""      NORMAL
 
-# -- A Coordinate System (Relative) --
+# -- A Coordinate System (Normalised) --
 
 TOP = LEFT = 0
 CENTRE = 500
