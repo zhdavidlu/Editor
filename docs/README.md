@@ -84,7 +84,3 @@ between 0 and 1000. A box rests also on the surface, and within the
 box is another point, bearing the same coordinates in relation to
 its own boundaries. The distance between these two points I define
 as the offset.
-
-<div align = "center">
-    <img src = "./media/box.png" width = "100%">
-</div>
